@@ -6,7 +6,7 @@ on:
     inputs:
       runner:
         description: macOS runner label
-        default: macos-26
+        default: xcode-27
 permissions:
   contents: read
 jobs:
@@ -21,17 +21,12 @@ jobs:
           ls /Applications | grep -i xcode || true
           java -version 2>&1 || true
           echo "ANDROID_HOME=${ANDROID_HOME:-unset}"
-      - name: Install Skip
-        run: brew install skip || brew install skiptools/skip/skip
-      - name: Skip help
-        run: |
-          skip version
-          skip init --help
-          skip export --help
-      - name: Install the Swift SDK for Android
-        run: skip android sdk install
+      - name: Install Skip and the Swift SDK for Android
+        uses: skiptools/actions/setup-skip@1c39ba98bfd5069f1496e3b4eb0c2013a87f71f5 # v1
+        with:
+          install-swift-android-sdk: 'true'
       - name: Generate project
-        run: skip init --native-app --appid=io.github.abasisadiqiops.faaloo faaloo Faaloo FaalooCore
+        run: skip init --native-app --ios-min-version 27.0 --appid=io.github.abasisadiqiops.faaloo faaloo Faaloo FaalooCore
       - name: Pack the generated files
         run: |
           cd faaloo

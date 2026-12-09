@@ -26,7 +26,7 @@ jobs:
         with:
           install-swift-android-sdk: 'true'
       - name: Generate project
-        run: skip init --native-app --ios-min-version 27.0 --appid=io.github.abasisadiqiops.faaloo faaloo-app Faaloo FaalooCore
+        run: skip init --native-app --swift-package-version 6.4 --ios-min-version 27.0 --appid=io.github.abasisadiqiops.faaloo faaloo-app Faaloo FaalooCore
       - name: Pack the generated files
         run: |
           cd faaloo-app

@@ -1,0 +1,7 @@
+# Skip configuration for FaalooCoreTests module
+
+#build:
+#  contents:
+
+skip:
+  mode: 'native'

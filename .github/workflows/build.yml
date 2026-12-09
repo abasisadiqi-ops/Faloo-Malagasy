@@ -1,0 +1,35 @@
+# Builds the iOS app (.ipa, unsigned) and the Android app (.apk, debug-signed) with Skip on a macOS runner.
+name: Build
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['**.md']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: xcode-27
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Skip and the Swift SDK for Android
+        uses: skiptools/actions/setup-skip@1c39ba98bfd5069f1496e3b4eb0c2013a87f71f5 # v1
+        with:
+          install-swift-android-sdk: 'true'
+      - name: Export
+        run: skip export -d export --debug
+      - name: Upload
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: faaloo-debug-${{ github.sha }}
+          path: |
+            export/*.ipa
+            export/*.apk
+          if-no-files-found: error
+          retention-days: 14

@@ -26,15 +26,15 @@ jobs:
         with:
           install-swift-android-sdk: 'true'
       - name: Generate project
-        run: skip init --native-app --ios-min-version 27.0 --appid=io.github.abasisadiqiops.faaloo faaloo Faaloo FaalooCore
+        run: skip init --native-app --ios-min-version 27.0 --appid=io.github.abasisadiqiops.faaloo faaloo-app Faaloo FaalooCore
       - name: Pack the generated files
         run: |
-          cd faaloo
+          cd faaloo-app
           find . \( -path ./.build -o -path ./.git \) -prune -o -type f -print | sort > ../tree.txt
           tar --exclude ./.build --exclude ./.git -czf ../scaffold.tgz .
       - name: First export (debug)
         continue-on-error: true
-        working-directory: faaloo
+        working-directory: faaloo-app
         run: skip export -d ../export --debug --verbose
       - name: Upload
         if: always()

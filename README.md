@@ -4,7 +4,7 @@ Faʿloo Malagasy is a language-learning application for iOS and Android, current
 
 The present implementation provides the application structure, navigation and local storage. The Malagasy curriculum and its associated learning interfaces are yet to be implemented.
 
-## Project structure
+## Repository
 
 | Path | Purpose |
 | --- | --- |
@@ -13,14 +13,9 @@ The present implementation provides the application structure, navigation and lo
 | [Darwin](Darwin/) | Apple platform project |
 | [Android](Android/) | Android platform project |
 | [Tests](Tests/) | Package tests |
+| [docs](docs/) | Project documentation |
 
-## Development
+## Documentation
 
-The application uses Swift 6.4 and [Skip](https://skip.dev/). The package declares iOS 27 and macOS 27 as its Apple deployment targets.
-
-The [build workflow](.github/workflows/build.yml) exports an unsigned iOS IPA and an Android APK. Android release signing depends on the repository's signing configuration.
-
-## Linguistic material
-
-Learning materials are to distinguish attested Malagasy usage from pedagogical examples and identify regional varieties where the evidence permits. Source attribution and editorial status should accompany lexical, grammatical and textual material.
-
+- [Development and builds](docs/development.md)
+- [Linguistic content](docs/linguistic-content.md)

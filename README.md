@@ -1,25 +1,26 @@
 # Faʿloo Malagasy
 
-A cross-platform application under development for Malagasy language learning. The current repository contains the Swift and Skip application scaffold for iOS and Android. The learning interface and linguistic content have not yet been implemented in the source files examined for this revision.
+Faʿloo Malagasy is a language-learning application for iOS and Android, currently in development. Its intended scope includes Malagasy vocabulary, grammar and the use of the language in context.
 
-## Repository layout
+The present implementation provides the application structure, navigation and local storage. The Malagasy curriculum and its associated learning interfaces are yet to be implemented.
 
-| Path | Contents |
+## Project structure
+
+| Path | Purpose |
 | --- | --- |
-| [Sources/Faaloo](Sources/Faaloo/) | Application entry point and SwiftUI views |
-| [Sources/FaalooCore](Sources/FaalooCore/) | Shared model and local persistence |
+| [Sources/Faaloo](Sources/Faaloo/) | Application and user interface |
+| [Sources/FaalooCore](Sources/FaalooCore/) | Shared data model and persistence |
 | [Darwin](Darwin/) | Apple platform project |
 | [Android](Android/) | Android platform project |
-| [Tests](Tests/) | Swift package tests |
+| [Tests](Tests/) | Package tests |
 
 ## Development
 
-The package uses Swift 6.4 and [Skip](https://skip.dev/). The declared Apple deployment targets are iOS 27 and macOS 27. The Android export is configured in the existing platform project.
+The application uses Swift 6.4 and [Skip](https://skip.dev/). The package declares iOS 27 and macOS 27 as its Apple deployment targets.
 
-The [build workflow](.github/workflows/build.yml) exports an iOS IPA and Android APK. The iOS artefact is unsigned; Android signing depends on the existing release configuration. Builds and installation have not been independently tested for this documentation revision.
+The [build workflow](.github/workflows/build.yml) exports an unsigned iOS IPA and an Android APK. Android release signing depends on the repository's signing configuration.
 
-## Linguistic content
+## Linguistic material
 
-Future learning materials should identify their source, language variety and editorial status. A generated or normalised example is not necessarily an attested utterance. The current generic item-management interface should not be regarded as an implemented Malagasy curriculum.
+Learning materials are to distinguish attested Malagasy usage from pedagogical examples and identify regional varieties where the evidence permits. Source attribution and editorial status should accompany lexical, grammatical and textual material.
 
-The code identifiers `Faaloo` and `FaalooCore` are retained for compatibility with the existing package and application configuration.

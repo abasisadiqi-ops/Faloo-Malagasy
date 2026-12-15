@@ -1,0 +1,33 @@
+# Runs the package tests on macOS.
+name: Test
+on:
+  push:
+    paths-ignore: ['**.md']
+  pull_request:
+    paths-ignore: ['**.md']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: test-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: xcode-27
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Skip and the Swift SDK for Android
+        uses: skiptools/actions/setup-skip@1c39ba98bfd5069f1496e3b4eb0c2013a87f71f5 # v1
+        with:
+          install-swift-android-sdk: 'true'
+      # The command `skip test` runs, without Skip's Android harness (XCSkipTests). The harness's host build of FaalooCore
+      # does not link: the template view model's Observation and bundle symbols from SkipAndroidBridge are missing (2026-12-15).
+      # SKIP_DYNAMIC_LIBRARIES builds Skip's libraries as dynamic libraries, as `skip test` does; without it SwiftPM
+      # refuses to link them statically into several dynamic products.
+      - name: Test
+        env:
+          SKIP_DYNAMIC_LIBRARIES: '1'
+        run: swift test --parallel -c debug --skip XCSkipTests
